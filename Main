@@ -1,0 +1,162 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+// Color scheme: Warm Orange (#FF7B54), Soft Beige (#FFF5E4), Dark Charcoal (#333333), White (#FFFFFF), Accent Green (#66B266)
+// This is a simple interactive wireframe with images, comments, and UX best practices
+
+export default function DogDentalKitWireframe() {
+  const [page, setPage] = useState("landing");
+
+  return (
+    <div className="min-h-screen bg-[#FFF5E4] text-[#333333]">
+      {/* Navigation */}
+      <header className="flex justify-between items-center px-6 py-4 bg-[#FF7B54] text-white">
+        <h1 className="text-xl font-bold">HappyPaws Dental</h1>
+        <nav className="flex gap-6">
+          <button onClick={() => setPage("landing")}>Home</button>
+          <button onClick={() => setPage("about")}>About Us</button>
+          <button onClick={() => setPage("shop")}>Shop</button>
+        </nav>
+      </header>
+
+      {/* Page Views */}
+      <main className="p-6">
+        {/* Landing Page */}
+        {page === "landing" && (
+          <div className="space-y-6">
+            {/* Hero Section with Attractive Image */}
+            <section className="bg-white rounded-2xl shadow-md p-6 flex flex-col md:flex-row justify-between items-center">
+              <div className="md:w-1/2">
+                <h2 className="text-3xl font-bold text-[#FF7B54]">Healthy Teeth. Happy Dogs.</h2>
+                <p className="mt-2 text-lg">Vet-approved dental kits for wag-worthy smiles.</p>
+                <div className="mt-4 flex gap-3">
+                  <Button className="bg-[#66B266]" onClick={() => setPage("shop")}>Shop Now</Button>
+                  <Button variant="outline">Learn More</Button>
+                </div>
+              </div>
+              <img src="https://placedog.net/500/400?id=10" alt="Happy Dog Hero" className="rounded-xl shadow-lg mt-6 md:mt-0 md:w-1/2" />
+            </section>
+
+            {/* Benefits Section with Icons */}
+            <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { title: "Vet Recommended", img: "https://placedog.net/200/200?id=11" },
+                { title: "Safe & Natural", img: "https://placedog.net/200/200?id=12" },
+                { title: "Easy to Use", img: "https://placedog.net/200/200?id=13" }
+              ].map((item, idx) => (
+                <Card key={idx} className="bg-white text-center p-4">
+                  <img src={item.img} alt={item.title} className="mx-auto mb-3 rounded-full shadow" />
+                  <h3 className="font-semibold">{item.title}</h3>
+                </Card>
+              ))}
+            </section>
+
+            {/* Social Proof with Dog Images */}
+            <section className="bg-white rounded-xl p-6 shadow-md">
+              <h2 className="text-xl font-bold text-[#FF7B54] mb-4">Loved by Pet Parents</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[14, 15, 16].map((id) => (
+                  <div key={id} className="text-center">
+                    <img src={`https://placedog.net/300/200?id=${id}`} alt="Customer Dog" className="rounded-lg mb-2 shadow" />
+                    <p className="text-sm">“Bella’s breath is so much fresher now!”</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* About Us Page */}
+        {page === "about" && (
+          <div className="space-y-6">
+            <Card className="bg-white">
+              <CardContent className="p-6">
+                <h2 className="text-2xl font-bold text-[#FF7B54] mb-4">Our Story</h2>
+                <img src="https://placedog.net/600/300?id=20" alt="About Us Dogs" className="rounded-xl mb-4 shadow-md" />
+                <p>
+                  We’re pet parents first. Our mission is to prevent dental disease in dogs with
+                  easy-to-use, safe, and effective kits. Every purchase supports dog shelters across India.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Shop Page */}
+        {page === "shop" && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((item) => (
+              <Card key={item} className="bg-white cursor-pointer hover:shadow-lg" onClick={() => setPage("detail")}>
+                <CardContent className="p-4 text-center">
+                  <img src={`https://placedog.net/300/200?id=${30+item}`} alt="Product" className="rounded-md mb-3 shadow" />
+                  <h3 className="font-semibold">Dental Kit {item}</h3>
+                  <p className="text-sm text-gray-600">₹499</p>
+                  <Button className="mt-3 bg-[#66B266]">View Details</Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+
+        {/* Product Detail Page */}
+        {page === "detail" && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <img src="https://placedog.net/500/400?id=40" alt="Product" className="rounded-xl shadow-md" />
+            <div>
+              <h2 className="text-2xl font-bold text-[#FF7B54]">Complete Dental Care Kit</h2>
+              <p className="mt-2">Everything you need to keep your dog’s teeth clean and healthy.</p>
+              <p className="mt-2 font-semibold">₹499 <span className="line-through text-gray-400 ml-2">₹699</span></p>
+              <div className="mt-4 flex gap-3">
+                <Button className="bg-[#66B266]" onClick={() => setPage("address")}>
+                  Add to Cart
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Address Page */}
+        {page === "address" && (
+          <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-4 text-[#FF7B54]">Delivery Details</h2>
+            <Input placeholder="Full Name" className="mb-3" />
+            <Input placeholder="Mobile Number" className="mb-3" />
+            <Input placeholder="Address" className="mb-3" />
+            <Input placeholder="City" className="mb-3" />
+            <Input placeholder="Pin Code" className="mb-3" />
+            <Button className="bg-[#66B266] w-full" onClick={() => setPage("payment")}>
+              Proceed to Payment
+            </Button>
+          </div>
+        )}
+
+        {/* Payment Page */}
+        {page === "payment" && (
+          <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-4 text-[#FF7B54]">Payment</h2>
+            <img src="https://placedog.net/400/200?id=50" alt="Payment Visual" className="rounded-lg mb-4 shadow" />
+            <p className="mb-2">Order: Complete Dental Care Kit – ₹499</p>
+            <Button className="bg-[#66B266] w-full" onClick={() => setPage("thankyou")}>
+              Pay Now
+            </Button>
+          </div>
+        )}
+
+        {/* Thank You Page */}
+        {page === "thankyou" && (
+          <div className="text-center p-6 bg-white rounded-lg shadow-md max-w-lg mx-auto">
+            <img src="https://placedog.net/300/200?id=60" alt="Thank You Dog" className="mx-auto rounded-lg mb-4 shadow" />
+            <h2 className="text-2xl font-bold text-[#66B266]">Thank You!</h2>
+            <p className="mt-2">Your order has been placed successfully.</p>
+            <p className="mt-2 text-sm">Estimated delivery: 3-5 days</p>
+            <Button className="mt-4 bg-[#FF7B54]" onClick={() => setPage("landing")}>
+              Back to Home
+            </Button>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
